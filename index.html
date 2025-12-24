@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEFA/SEPLAD — Tracker de Estudos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand__title">Tracker de Estudos</div>
+        <div class="brand__subtitle" id="cargoSubtitle">Carregando…</div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="btnExpandAll" class="btn btn--ghost" type="button">Expandir tudo</button>
+        <button id="btnCollapseAll" class="btn btn--ghost" type="button">Recolher tudo</button>
+        <button id="btnReset" class="btn btn--danger" type="button" title="Limpa apenas o progresso salvo no seu navegador">Resetar progresso</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="card__header">
+        <h2>Progresso geral</h2>
+        <div class="muted" id="overallMeta">—</div>
+      </div>
+      <div class="progress">
+        <div class="progress__bar">
+          <div class="progress__fill" id="overallFill" style="width: 0%"></div>
+        </div>
+        <div class="progress__label" id="overallLabel">0%</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>Disciplinas</h2>
+        <div class="muted">Marque quando estudar. O status fica salvo no seu navegador (localStorage).</div>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Filtrar por disciplina ou tópico (ex.: ICMS, CTN, Scrum)…" />
+        <label class="checkbox-inline">
+          <input id="toggleOnlyPending" type="checkbox" />
+          Mostrar só pendentes
+        </label>
+      </div>
+
+      <div id="disciplines"></div>
+    </section>
+
+    <footer class="footer muted">
+      <div>Fonte: Edital/Anexo II — Conteúdo Programático (SEFA/SEPLAD).</div>
+      <div class="mutedSmall">Dica: se você limpar o cache do navegador, o progresso pode ser apagado (porque é local).</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
